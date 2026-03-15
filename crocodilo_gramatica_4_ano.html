@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foge do Crocodilo, Gramática 4.º Ano</title>
+  <style>
+    :root {
+      --bg1: #dff6ff;
+      --bg2: #f7fff0;
+      --card: #ffffff;
+      --text: #16324f;
+      --muted: #5f7285;
+      --primary: #2563eb;
+      --primary-2: #1d4ed8;
+      --good: #16a34a;
+      --bad: #dc2626;
+      --warning: #ea580c;
+      --border: #dbe7f2;
+      --shadow: 0 12px 30px rgba(22, 50, 79, 0.12);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, var(--bg1), var(--bg2));
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #2563eb, #0f766e);
+      color: white;
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+    }
+
+    .hero p {
+      margin: 0;
+      line-height: 1.5;
+      max-width: 900px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .title-row h2 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 18px 0 0;
+    }
+
+    .stat {
+      background: #f8fbff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    .stat strong {
+      font-size: 1.45rem;
+    }
+
+    .question-box {
+      margin-top: 18px;
+      background: #f9fcff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .sentence {
+      font-size: 1.28rem;
+      font-weight: 700;
+      line-height: 1.5;
+      background: white;
+      border: 2px dashed #cfe0ff;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .question {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option,
+    .btn,
+    .mini-btn,
+    select {
+      font: inherit;
+      border-radius: 14px;
+      border: none;
+    }
+
+    .option {
+      text-align: left;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.15s ease, background 0.2s ease;
+    }
+
+    .option:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.10);
+      background: #f4f9ff;
+    }
+
+    .option.correct {
+      background: #ecfdf3;
+      border-color: #86efac;
+      color: #166534;
+      font-weight: 700;
+    }
+
+    .option.wrong {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #991b1b;
+      font-weight: 700;
+    }
+
+    .option:disabled {
+      cursor: default;
+    }
+
+    .feedback {
+      min-height: 34px;
+      margin-top: 14px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .feedback.good {
+      color: var(--good);
+    }
+
+    .feedback.bad {
+      color: var(--bad);
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      align-items: center;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: white;
+      padding: 13px 18px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.22);
+      transition: transform 0.08s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .mini-btn {
+      background: #eaf2ff;
+      color: #1d4ed8;
+      padding: 12px 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .top-tools {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    select {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--text);
+      min-width: 220px;
+    }
+
+    .game-scene {
+      position: relative;
+      overflow: hidden;
+      min-height: 560px;
+      background: linear-gradient(180deg, #c8f0ff 0 38%, #d8f9c8 38% 100%);
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      padding: 18px;
+    }
+
+    .cloud {
+      position: absolute;
+      background: rgba(255,255,255,0.85);
+      border-radius: 999px;
+      filter: blur(0.2px);
+    }
+
+    .cloud.one { width: 90px; height: 34px; top: 24px; left: 30px; }
+    .cloud.two { width: 120px; height: 40px; top: 60px; right: 40px; }
+    .cloud::before,
+    .cloud::after {
+      content: '';
+      position: absolute;
+      background: inherit;
+      border-radius: 999px;
+    }
+    .cloud::before { width: 40px; height: 40px; left: 10px; top: -14px; }
+    .cloud::after { width: 54px; height: 54px; right: 12px; top: -20px; }
+
+    .scene-title {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .scene-title h3 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .danger-meter {
+      position: relative;
+      z-index: 2;
+      background: rgba(255,255,255,0.8);
+      border: 1px solid #d8e5f0;
+      border-radius: 16px;
+      padding: 10px 12px;
+      font-weight: 700;
+    }
+
+    .track {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 120px;
+      height: 18px;
+      background: linear-gradient(90deg, #6b4423, #8b5a2b, #6b4423);
+      border-radius: 999px;
+      z-index: 1;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.18);
+    }
+
+    .finish {
+      position: absolute;
+      right: 28px;
+      bottom: 145px;
+      width: 14px;
+      height: 120px;
+      background: #6b7280;
+      border-radius: 4px;
+      z-index: 2;
+    }
+
+    .flag {
+      position: absolute;
+      right: 0;
+      top: 6px;
+      width: 54px;
+      height: 34px;
+      background: linear-gradient(180deg, #fef08a, #f59e0b);
+      clip-path: polygon(0 0, 100% 18%, 72% 50%, 100% 82%, 0 100%);
+      border-radius: 0 6px 6px 0;
+    }
+
+    .water {
+      position: absolute;
+      left: 14px;
+      bottom: 26px;
+      width: 44%;
+      min-width: 250px;
+      height: 150px;
+      background: linear-gradient(180deg, #38bdf8, #0ea5e9);
+      border-radius: 40px 40px 30px 30px;
+      z-index: 1;
+      box-shadow: inset 0 8px 18px rgba(255,255,255,0.25);
+    }
+
+    .water::before {
+      content: '';
+      position: absolute;
+      inset: 8px 12px auto 12px;
+      height: 26px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 999px;
+    }
+
+    .croc-zone {
+      position: absolute;
+      left: 20px;
+      right: 120px;
+      bottom: 32px;
+      height: 160px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .crocodile {
+      position: absolute;
+      left: 0;
+      bottom: 12px;
+      width: 250px;
+      height: 92px;
+      z-index: 3;
+      transform: scale(1);
+      transition: left 0.55s ease, transform 0.3s ease;
+    }
+
+    .croc-body {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 180px;
+      height: 60px;
+      background: #2f9e44;
+      border-radius: 34px 20px 24px 28px;
+      border: 3px solid #217337;
+    }
+
+    .croc-tail {
+      position: absolute;
+      left: -18px;
+      bottom: 18px;
+      width: 54px;
+      height: 16px;
+      background: #2f9e44;
+      border: 3px solid #217337;
+      border-radius: 18px;
+      transform: rotate(-12deg);
+    }
+
+    .croc-head {
+      position: absolute;
+      left: 128px;
+      bottom: 30px;
+      width: 120px;
+      height: 30px;
+      background: #35a34b;
+      border: 3px solid #217337;
+      border-radius: 18px 24px 18px 18px;
+      transform-origin: left bottom;
+      transition: transform 0.35s ease;
+    }
+
+    .croc-jaw {
+      position: absolute;
+      left: 136px;
+      bottom: 4px;
+      width: 112px;
+      height: 24px;
+      background: #41b35a;
+      border: 3px solid #217337;
+      border-radius: 16px 16px 20px 20px;
+      transform-origin: left top;
+      transition: transform 0.35s ease;
+    }
+
+    .croc-eye {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background: white;
+      border: 3px solid #217337;
+      border-radius: 50%;
+      top: -8px;
+    }
+
+    .croc-eye.left { left: 22px; }
+    .croc-eye.right { left: 48px; }
+
+    .croc-eye::after {
+      content: '';
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background: #111827;
+      border-radius: 50%;
+      right: 3px;
+      top: 4px;
+    }
+
+    .teeth {
+      position: absolute;
+      display: flex;
+      gap: 6px;
+      left: 14px;
+      bottom: -2px;
+    }
+
+    .tooth {
+      width: 0;
+      height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 10px solid white;
+    }
+
+    .crocodile.danger-0 .croc-head,
+    .crocodile.danger-1 .croc-head {
+      transform: rotate(-1deg);
+    }
+
+    .crocodile.danger-0 .croc-jaw,
+    .crocodile.danger-1 .croc-jaw {
+      transform: rotate(2deg);
+    }
+
+    .crocodile.danger-2 .croc-head {
+      transform: rotate(-5deg);
+    }
+
+    .crocodile.danger-2 .croc-jaw {
+      transform: rotate(8deg);
+    }
+
+    .crocodile.danger-3 .croc-head {
+      transform: rotate(-9deg);
+    }
+
+    .crocodile.danger-3 .croc-jaw {
+      transform: rotate(16deg);
+    }
+
+    .crocodile.danger-4 {
+      transform: scale(1.04);
+    }
+
+    .crocodile.danger-4 .croc-head {
+      transform: rotate(-12deg);
+    }
+
+    .crocodile.danger-4 .croc-jaw {
+      transform: rotate(24deg);
+    }
+
+    .runner-zone {
+      position: absolute;
+      left: 80px;
+      right: 100px;
+      bottom: 82px;
+      height: 160px;
+      z-index: 4;
+    }
+
+    .runner {
+      position: absolute;
+      bottom: 0;
+      right: 10%;
+      width: 90px;
+      height: 140px;
+      transition: transform 0.28s ease;
+    }
+
+    .runner.bob {
+      animation: bob 0.45s ease;
+    }
+
+    @keyframes bob {
+      0% { transform: translateY(0); }
+      35% { transform: translateY(-8px); }
+      70% { transform: translateY(0); }
+      100% { transform: translateY(0); }
+    }
+
+    .head {
+      position: absolute;
+      top: 0;
+      left: 28px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #ffd7b3;
+      border: 2px solid #c78a54;
+      overflow: hidden;
+    }
+
+    .hair {
+      position: absolute;
+      top: -2px;
+      left: -1px;
+      width: 36px;
+      height: 18px;
+      background: #6b3f1c;
+      border-bottom-left-radius: 12px;
+      border-bottom-right-radius: 12px;
+    }
+
+    .face {
+      position: absolute;
+      inset: 0;
+    }
+
+    .eye {
+      position: absolute;
+      top: 12px;
+      width: 4px;
+      height: 4px;
+      background: #111827;
+      border-radius: 50%;
+    }
+
+    .eye.left { left: 10px; }
+    .eye.right { right: 10px; }
+
+    .mouth {
+      position: absolute;
+      left: 11px;
+      top: 19px;
+      width: 12px;
+      height: 6px;
+      border-bottom: 3px solid #9a3412;
+      border-radius: 0 0 12px 12px;
+      transition: all 0.2s ease;
+    }
+
+    .mouth.sad {
+      top: 22px;
+      border-bottom: none;
+      border-top: 3px solid #9a3412;
+      border-radius: 12px 12px 0 0;
+      height: 5px;
+    }
+
+    .mouth.whistle {
+      top: 18px;
+      left: 14px;
+      width: 7px;
+      height: 7px;
+      border: 2px solid #9a3412;
+      border-radius: 50%;
+      border-bottom-width: 2px;
+      background: transparent;
+    }
+
+    .body {
+      position: absolute;
+      top: 33px;
+      left: 24px;
+      width: 42px;
+      height: 48px;
+      background: #2563eb;
+      border-radius: 16px 16px 10px 10px;
+      border: 2px solid #1d4ed8;
+    }
+
+    .arm {
+      position: absolute;
+      top: 42px;
+      width: 10px;
+      height: 38px;
+      background: #ffd7b3;
+      border: 2px solid #c78a54;
+      border-radius: 10px;
+      transform-origin: top center;
+      transition: transform 0.25s ease;
+    }
+
+    .arm.left { left: 16px; transform: rotate(20deg); }
+    .arm.right { left: 63px; transform: rotate(-20deg); }
+
+    .leg {
+      position: absolute;
+      top: 79px;
+      width: 11px;
+      height: 42px;
+      background: #1f2937;
+      border-radius: 10px;
+      transform-origin: top center;
+      transition: transform 0.25s ease;
+    }
+
+    .leg.left { left: 33px; transform: rotate(8deg); }
+    .leg.right { left: 49px; transform: rotate(-8deg); }
+
+    .shoe {
+      position: absolute;
+      width: 18px;
+      height: 8px;
+      background: #111827;
+      border-radius: 8px;
+      bottom: -3px;
+    }
+
+    .leg.left .shoe { left: -4px; }
+    .leg.right .shoe { left: -3px; }
+
+    .runner.happy .arm.left { transform: rotate(-25deg); }
+    .runner.happy .arm.right { transform: rotate(25deg); }
+    .runner.happy .leg.left { transform: rotate(-10deg); }
+    .runner.happy .leg.right { transform: rotate(10deg); }
+
+    .runner.scared .arm.left { transform: rotate(38deg); }
+    .runner.scared .arm.right { transform: rotate(-38deg); }
+    .runner.scared .leg.left { transform: rotate(18deg); }
+    .runner.scared .leg.right { transform: rotate(-18deg); }
+
+    .emoji-burst {
+      position: absolute;
+      top: -12px;
+      right: -6px;
+      font-size: 1.4rem;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .emoji-burst.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .whistle-note {
+      position: absolute;
+      top: 6px;
+      left: 64px;
+      font-size: 1rem;
+      opacity: 0;
+      transform: translateX(-4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .whistle-note.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .scene-message {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      top: 76px;
+      text-align: center;
+      font-weight: 700;
+      z-index: 5;
+      min-height: 26px;
+      color: #0f172a;
+    }
+
+    .legend {
+      margin-top: 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .legend-item {
+      background: #f8fbff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      line-height: 1.45;
+    }
+
+    .legend-item strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .result {
+      margin-top: 18px;
+      background: #f8fbff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      line-height: 1.55;
+    }
+
+    .result h3 {
+      margin: 0 0 8px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 980px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 620px) {
+      .wrap {
+        padding: 14px;
+      }
+
+      .hero h1 {
+        font-size: 1.6rem;
+      }
+
+      .sentence {
+        font-size: 1.12rem;
+      }
+
+      .game-scene {
+        min-height: 500px;
+      }
+
+      .water {
+        width: 55%;
+        min-width: 200px;
+      }
+
+      .runner-zone {
+        right: 40px;
+      }
+
+      .croc-zone {
+        right: 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>Foge do Crocodilo, Gramática 4.º Ano</h1>
+      <p>
+        Um jogo divertido de Português com matéria das fichas 1 a 16. Quando acertas, o menino fica feliz, assobia e o crocodilo afasta-se. Quando erras, o crocodilo aproxima-se e abre mais a boca. O objetivo é mantê-lo longe até ao fim da partida.
+      </p>
+    </section>
+
+    <div class="layout">
+      <section class="card">
+        <div class="title-row">
+          <h2>Missão de gramática</h2>
+          <div class="top-tools">
+            <select id="modeSelect">
+              <option value="mixed">Modo completo, fichas 1 a 16</option>
+              <option value="10">Partida curta, 10 perguntas</option>
+              <option value="20">Partida média, 20 perguntas</option>
+              <option value="all">Partida longa, 32 perguntas</option>
+            </select>
+            <button class="btn" id="startBtn">Começar jogo</button>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><span>Pergunta</span><strong id="qIndex">0</strong></div>
+          <div class="stat"><span>Acertos</span><strong id="score">0</strong></div>
+          <div class="stat"><span>Erros</span><strong id="errors">0</strong></div>
+          <div class="stat"><span>Perigo</span><strong id="distance">Crocodilo longe</strong></div>
+        </div>
+
+        <div class="question-box">
+          <div class="meta" id="metaText">
+            Clica em “Começar jogo” para iniciar. Vais ter perguntas sobre sílaba tónica, tipos de frase, género, plural, adjetivos, verbos, pronomes, preposições, conectores, família de palavras, radical, afixos e onomatopeias.
+          </div>
+          <div class="sentence" id="sentence">Boa sorte, Rafinha. Mantém o crocodilo longe com boas respostas.</div>
+          <div class="question" id="question">Quando começares, escolhe a opção certa.</div>
+          <div class="options" id="options"></div>
+          <div class="feedback" id="feedback"></div>
+          <div class="controls">
+            <button class="mini-btn hidden" id="nextBtn">Próxima pergunta</button>
+            <button class="mini-btn hidden" id="restartBtn">Jogar novamente</button>
+          </div>
+        </div>
+
+        <div class="result hidden" id="resultBox">
+          <h3>Resultado final</h3>
+          <div id="resultText"></div>
+        </div>
+      </section>
+
+      <aside class="card">
+        <div class="scene-title">
+          <h3>Menino contra crocodilo</h3>
+          <div class="danger-meter" id="dangerMeter">Estado: à espera</div>
+        </div>
+
+        <div class="game-scene">
+          <div class="cloud one"></div>
+          <div class="cloud two"></div>
+          <div class="scene-message" id="sceneMessage">Acerta para fazer o crocodilo recuar. Erra e ele aproxima-se.</div>
+
+          <div class="finish">
+            <div class="flag"></div>
+          </div>
+
+          <div class="track"></div>
+          <div class="water"></div>
+
+          <div class="croc-zone">
+            <div class="crocodile danger-1" id="crocodile" aria-hidden="true">
+              <div class="croc-tail"></div>
+              <div class="croc-body"></div>
+              <div class="croc-head">
+                <div class="croc-eye left"></div>
+                <div class="croc-eye right"></div>
+              </div>
+              <div class="croc-jaw">
+                <div class="teeth">
+                  <div class="tooth"></div>
+                  <div class="tooth"></div>
+                  <div class="tooth"></div>
+                  <div class="tooth"></div>
+                  <div class="tooth"></div>
+                  <div class="tooth"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="runner-zone">
+            <div class="runner happy" id="runner">
+              <div class="emoji-burst" id="emojiBurst">😊</div>
+              <div class="whistle-note" id="whistleNote">♪ ♫</div>
+              <div class="head">
+                <div class="hair"></div>
+                <div class="face">
+                  <div class="eye left"></div>
+                  <div class="eye right"></div>
+                  <div class="mouth" id="mouth"></div>
+                </div>
+              </div>
+              <div class="arm left"></div>
+              <div class="arm right"></div>
+              <div class="body"></div>
+              <div class="leg left"><div class="shoe"></div></div>
+              <div class="leg right"><div class="shoe"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="legend">
+          <div class="legend-item">
+            <strong>Resposta certa</strong>
+            O menino fica feliz, assobia e o crocodilo afasta-se.
+          </div>
+          <div class="legend-item">
+            <strong>Resposta errada</strong>
+            O menino assusta-se, o crocodilo aproxima-se e abre mais a boca.
+          </div>
+          <div class="legend-item">
+            <strong>Objetivo</strong>
+            Terminar a partida com o crocodilo longe e o menino em segurança junto à bandeira.
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const questionBank = [
+      {
+        unit: 'Ficha 1',
+        sentence: 'Na palavra “caderno”, qual é a sílaba tónica?',
+        question: 'Escolhe a sílaba pronunciada com mais força.',
+        options: ['ca', 'der', 'no', 'ca-de'],
+        answer: 1,
+        explanation: 'Certo. Em “caderno”, a sílaba tónica é “der”.'
+      },
+      {
+        unit: 'Ficha 1',
+        sentence: '“Faz o desenho, Renata!”',
+        question: 'Que tipo de frase é esta?',
+        options: ['Declarativa', 'Interrogativa', 'Imperativa', 'Exclamativa'],
+        answer: 2,
+        explanation: 'Certo. Dá uma ordem ou pedido, por isso é uma frase imperativa.'
+      },
+      {
+        unit: 'Ficha 2',
+        sentence: '“Essas flores são para a tia Rosa.”',
+        question: 'A palavra “essas” é um...',
+        options: ['determinante demonstrativo', 'pronome pessoal', 'quantificador', 'verbo'],
+        answer: 0,
+        explanation: 'Certo. “Essas” indica posição em relação a quem fala.'
+      },
+      {
+        unit: 'Ficha 2',
+        sentence: 'Nas próximas férias eu visitarei os meus tios que moram na Alemanha.',
+        question: 'Qual é o verbo no futuro nesta frase?',
+        options: ['moram', 'visitarei', 'meus', 'próximas'],
+        answer: 1,
+        explanation: 'Certo. “Visitarei” está no futuro.'
+      },
+      {
+        unit: 'Ficha 3',
+        sentence: '“O rapaz é muito bonito e estudioso.”',
+        question: 'Qual é a frase correta no feminino?',
+        options: [
+          'O rapaz é bonito e estudioso.',
+          'A rapariga é muito bonita e estudiosa.',
+          'As raparigas são muito bonitas e estudiosas.',
+          'Os rapazes são bonitos.'
+        ],
+        answer: 1,
+        explanation: 'Certo. A forma feminina correta é “A rapariga é muito bonita e estudiosa.”'
+      },
+      {
+        unit: 'Ficha 3',
+        sentence: 'Qual destes adjetivos tem a mesma forma para os dois géneros?',
+        question: 'Escolhe a opção correta.',
+        options: ['falador', 'simpática', 'feliz', 'comilão'],
+        answer: 2,
+        explanation: 'Certo. “Feliz” pode ser usado no masculino e no feminino.'
+      },
+      {
+        unit: 'Ficha 4',
+        sentence: '“Os gatos brincam com os novelos de lã.”',
+        question: 'Esta frase está em...',
+        options: ['singular', 'plural', 'feminino', 'imperativo'],
+        answer: 1,
+        explanation: 'Certo. “Gatos” e “novelos” estão no plural.'
+      },
+      {
+        unit: 'Ficha 4',
+        sentence: 'Alguns nomes e adjetivos terminados em “m” formam o plural substituindo o “m” por...',
+        question: 'Qual é a resposta correta?',
+        options: ['s', 'ns', 'is', 'eis'],
+        answer: 1,
+        explanation: 'Certo. Exemplo: homem → homens.'
+      },
+      {
+        unit: 'Ficha 5',
+        sentence: '“O João é tão habilidoso como a Maria.”',
+        question: 'Em que grau está o adjetivo?',
+        options: [
+          'comparativo de igualdade',
+          'comparativo de superioridade',
+          'superlativo absoluto',
+          'grau normal'
+        ],
+        answer: 0,
+        explanation: 'Certo. “Tão ... como” indica comparativo de igualdade.'
+      },
+      {
+        unit: 'Ficha 5',
+        sentence: 'Completa: “A Matilde é simpática, ela é...”',
+        question: 'Escolhe o superlativo absoluto sintético.',
+        options: ['muito simpática', 'mais simpática', 'simpaticíssima', 'menos simpática'],
+        answer: 2,
+        explanation: 'Certo. “Simpaticíssima” é superlativo absoluto sintético.'
+      },
+      {
+        unit: 'Ficha 6',
+        sentence: '“A Mónica comprou um livro e deu-o ao Amílcar.”',
+        question: 'A palavra “o” está a substituir...',
+        options: ['Mónica', 'Amílcar', 'livro', 'nenhum nome'],
+        answer: 2,
+        explanation: 'Certo. “O” substitui “livro”.'
+      },
+      {
+        unit: 'Ficha 6',
+        sentence: '“Quando nós acabámos o jogo, o treinador deu-nos os parabéns.”',
+        question: 'Qual é o pronome pessoal átono?',
+        options: ['nós', 'parabéns', 'nos', 'treinador'],
+        answer: 2,
+        explanation: 'Certo. “Nos” é um pronome pessoal na forma átona.'
+      },
+      {
+        unit: 'Ficha 7',
+        sentence: '“Nós estávamos a ver televisão quando ouvimos a campainha.”',
+        question: 'O verbo “estávamos” está em que tempo?',
+        options: ['presente', 'pretérito perfeito', 'pretérito imperfeito', 'futuro'],
+        answer: 2,
+        explanation: 'Certo. “Estávamos” está no pretérito imperfeito.'
+      },
+      {
+        unit: 'Ficha 7',
+        sentence: 'Plantar, amar, cantar e pintar são...',
+        question: 'Escolhe a classificação correta.',
+        options: ['verbos irregulares', 'adjetivos', 'verbos regulares', 'nomes'],
+        answer: 2,
+        explanation: 'Certo. Todos seguem o modelo regular de conjugação.'
+      },
+      {
+        unit: 'Ficha 8',
+        sentence: '“Fecha a porta e corre para o portão.”',
+        question: 'Os verbos desta frase estão no...',
+        options: ['modo indicativo', 'infinitivo', 'pretérito imperfeito', 'modo imperativo'],
+        answer: 3,
+        explanation: 'Certo. São ordens, por isso estão no modo imperativo.'
+      },
+      {
+        unit: 'Ficha 8',
+        sentence: '“Põe os livros no armário.”',
+        question: 'Esta frase dá...',
+        options: ['uma ordem ou pedido', 'uma descrição', 'uma pergunta', 'uma comparação'],
+        answer: 0,
+        explanation: 'Certo. É uma ordem ou pedido.'
+      },
+      {
+        unit: 'Ficha 9',
+        sentence: '“Que livro preferes?”',
+        question: 'A palavra “que” é um...',
+        options: ['determinante interrogativo', 'pronome possessivo', 'advérbio', 'adjetivo'],
+        answer: 0,
+        explanation: 'Certo. “Que” acompanha o nome “livro” numa pergunta.'
+      },
+      {
+        unit: 'Ficha 9',
+        sentence: '“Vou a Guimarães no sábado para visitar o mosteiro.”',
+        question: 'Qual é a preposição que indica finalidade?',
+        options: ['a', 'no', 'para', 'de'],
+        answer: 2,
+        explanation: 'Certo. “Para” indica finalidade.'
+      },
+      {
+        unit: 'Ficha 10',
+        sentence: '“Aquele brinquedo é do Afonso.”',
+        question: 'Substituindo pela forma correta, o brinquedo é...',
+        options: ['nosso', 'meu', 'seu', 'vosso'],
+        answer: 2,
+        explanation: 'Certo. Se é do Afonso, é “seu”.'
+      },
+      {
+        unit: 'Ficha 10',
+        sentence: '“Aqueles cadernos são teus, os meus são estes.”',
+        question: 'Qual é o pronome demonstrativo pedido?',
+        options: ['cadernos', 'teus', 'meus', 'estes'],
+        answer: 3,
+        explanation: 'Certo. “Estes” é pronome demonstrativo.'
+      },
+      {
+        unit: 'Ficha 11',
+        sentence: 'Na palavra “formigueiro”, qual é o radical?',
+        question: 'Escolhe a opção certa.',
+        options: ['formig', 'formiga', 'gueiro', 'for'],
+        answer: 0,
+        explanation: 'Certo. O radical é “formig”.'
+      },
+      {
+        unit: 'Ficha 11',
+        sentence: 'O prefixo “re-” na palavra “reler” transmite a ideia de...',
+        question: 'Qual é a resposta correta?',
+        options: ['negação', 'profissão', 'repetição', 'movimento'],
+        answer: 2,
+        explanation: 'Certo. “Reler” é ler outra vez.'
+      },
+      {
+        unit: 'Ficha 12',
+        sentence: 'Marujo, marinheiro, marinho e maresia pertencem à família de palavras de...',
+        question: 'Escolhe a opção correta.',
+        options: ['praia', 'mar', 'maré', 'barco'],
+        answer: 1,
+        explanation: 'Certo. Todas têm o radical ligado a “mar”.'
+      },
+      {
+        unit: 'Ficha 12',
+        sentence: 'Uma árvore que dá figos é uma...',
+        question: 'Qual é a resposta certa?',
+        options: ['nogueira', 'figueira', 'macieira', 'pereira'],
+        answer: 1,
+        explanation: 'Certo. A árvore dos figos é a figueira.'
+      },
+      {
+        unit: 'Ficha 13',
+        sentence: '“Eles queriam dar um passeio, mas tinham de estudar melhor o itinerário.”',
+        question: 'A palavra “mas” é um conector de...',
+        options: ['tempo', 'contraste', 'explicação', 'adição'],
+        answer: 1,
+        explanation: 'Certo. “Mas” mostra contraste entre as ideias.'
+      },
+      {
+        unit: 'Ficha 13',
+        sentence: '“Portanto”, “logo” e “enfim” estabelecem uma relação de...',
+        question: 'Escolhe a opção correta.',
+        options: ['causa', 'dúvida', 'conclusão', 'semelhança'],
+        answer: 2,
+        explanation: 'Certo. São conectores de conclusão.'
+      },
+      {
+        unit: 'Ficha 14',
+        sentence: 'As onomatopeias são palavras criadas a partir de...',
+        question: 'Completa corretamente.',
+        options: ['movimentos e sons', 'textos', 'imagens', 'verbos'],
+        answer: 0,
+        explanation: 'Certo. As onomatopeias imitam sons e, em alguns casos, movimentos sonoros.'
+      },
+      {
+        unit: 'Ficha 14',
+        sentence: '“Trim trim” ou “trrim trrim” é um exemplo de...',
+        question: 'Escolhe a resposta certa.',
+        options: ['preposição', 'onomatopeia', 'pronome', 'adjetivo'],
+        answer: 1,
+        explanation: 'Certo. Imita o som do telefone.'
+      },
+      {
+        unit: 'Ficha 15',
+        sentence: '“A Rute apanhou-a, lavou-a e descascou-a.”',
+        question: 'As formas “a” são...',
+        options: [
+          'pronomes demonstrativos',
+          'pronomes pessoais na forma átona',
+          'pronomes possessivos',
+          'determinantes'
+        ],
+        answer: 1,
+        explanation: 'Certo. São pronomes pessoais átonos.'
+      },
+      {
+        unit: 'Ficha 15',
+        sentence: '“Tu dizias que ias para a biblioteca estudar.”',
+        question: 'O verbo “dizias” está no...',
+        options: ['pretérito imperfeito', 'presente', 'futuro', 'imperativo'],
+        answer: 0,
+        explanation: 'Certo. “Dizias” está no pretérito imperfeito.'
+      },
+      {
+        unit: 'Ficha 16',
+        sentence: 'Na palavra “infelizmente”, qual é o radical?',
+        question: 'Escolhe a resposta correta.',
+        options: ['in', 'feliz', 'infeliz', 'mente'],
+        answer: 1,
+        explanation: 'Certo. O radical principal é “feliz”.'
+      },
+      {
+        unit: 'Ficha 16',
+        sentence: '“O papagaio tinha medo do escuro, de cobras e de ratos.”',
+        question: 'Nesta frase, as vírgulas estão...',
+        options: ['mal colocadas', 'corretamente colocadas', 'a separar o sujeito do verbo', 'a substituir uma preposição'],
+        answer: 1,
+        explanation: 'Certo. A enumeração está corretamente pontuada.'
+      }
+    ];
+
+    const startBtn = document.getElementById('startBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const modeSelect = document.getElementById('modeSelect');
+
+    const qIndexEl = document.getElementById('qIndex');
+    const scoreEl = document.getElementById('score');
+    const errorsEl = document.getElementById('errors');
+    const distanceEl = document.getElementById('distance');
+    const metaText = document.getElementById('metaText');
+    const sentenceEl = document.getElementById('sentence');
+    const questionEl = document.getElementById('question');
+    const optionsEl = document.getElementById('options');
+    const feedbackEl = document.getElementById('feedback');
+    const resultBox = document.getElementById('resultBox');
+    const resultText = document.getElementById('resultText');
+    const dangerMeter = document.getElementById('dangerMeter');
+    const sceneMessage = document.getElementById('sceneMessage');
+    const runner = document.getElementById('runner');
+    const mouth = document.getElementById('mouth');
+    const emojiBurst = document.getElementById('emojiBurst');
+    const whistleNote = document.getElementById('whistleNote');
+    const crocodile = document.getElementById('crocodile');
+
+    let questions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let errors = 0;
+    let danger = 1;
+    let locked = false;
+
+    const maxDanger = 4;
+    const crocPositions = ['0%', '10%', '22%', '36%', '49%'];
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function pickQuestions() {
+      const mode = modeSelect.value;
+      const mixed = shuffle(questionBank);
+      if (mode === '10') return mixed.slice(0, 10);
+      if (mode === '20') return mixed.slice(0, 20);
+      return mixed.slice(0, 32);
+    }
+
+    function startGame() {
+      questions = pickQuestions();
+      currentIndex = 0;
+      score = 0;
+      errors = 0;
+      danger = 1;
+      locked = false;
+      nextBtn.classList.add('hidden');
+      restartBtn.classList.add('hidden');
+      resultBox.classList.add('hidden');
+      scoreEl.textContent = '0';
+      errorsEl.textContent = '0';
+      qIndexEl.textContent = `1 / ${questions.length}`;
+      feedbackEl.textContent = '';
+      feedbackEl.className = 'feedback';
+      sceneMessage.textContent = 'A partida começou. Acerta para fazer o crocodilo recuar.';
+      metaText.textContent = 'Lê a frase, pensa com calma e escolhe a opção certa. Nesta versão, quem se mexe mais é o crocodilo.';
+      setMood('happy', false);
+      renderScene();
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      locked = false;
+      const q = questions[currentIndex];
+      qIndexEl.textContent = `${currentIndex + 1} / ${questions.length}`;
+      sentenceEl.textContent = q.sentence;
+      questionEl.textContent = q.question;
+      metaText.textContent = `${q.unit} · Pergunta ${currentIndex + 1} de ${questions.length}`;
+      optionsEl.innerHTML = '';
+      feedbackEl.textContent = '';
+      feedbackEl.className = 'feedback';
+      nextBtn.classList.add('hidden');
+
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'option';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => answerQuestion(i, btn));
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function answerQuestion(choice, btn) {
+      if (locked) return;
+      locked = true;
+
+      const q = questions[currentIndex];
+      const buttons = [...optionsEl.querySelectorAll('.option')];
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.answer) b.classList.add('correct');
+      });
+
+      if (choice === q.answer) {
+        score++;
+        danger = Math.max(0, danger - 1);
+        scoreEl.textContent = score;
+        feedbackEl.textContent = q.explanation;
+        feedbackEl.className = 'feedback good';
+        sceneMessage.textContent = 'Boa. O menino ficou feliz e o crocodilo recuou.';
+        showEmoji('😊');
+        setMood('happy', true);
+      } else {
+        errors++;
+        danger = Math.min(maxDanger, danger + 1);
+        errorsEl.textContent = errors;
+        btn.classList.add('wrong');
+        feedbackEl.textContent = `Não foi desta. ${q.explanation}`;
+        feedbackEl.className = 'feedback bad';
+        sceneMessage.textContent = 'Ui. O crocodilo aproximou-se e abriu mais a boca.';
+        showEmoji('😱');
+        setMood('scared', false);
+      }
+
+      renderScene();
+      nextBtn.classList.remove('hidden');
+    }
+
+    function renderScene() {
+      crocodile.style.left = crocPositions[danger];
+      crocodile.className = `crocodile danger-${danger}`;
+      updateDangerText();
+    }
+
+    function updateDangerText() {
+      const labels = [
+        'Crocodilo muito longe',
+        'Crocodilo longe',
+        'Crocodilo a aproximar-se',
+        'Crocodilo perto',
+        'Crocodilo quase a morder'
+      ];
+      distanceEl.textContent = labels[danger];
+      dangerMeter.textContent = `Estado: ${labels[danger]}`;
+    }
+
+    function setMood(type, whistle = false) {
+      runner.classList.remove('happy', 'scared', 'bob');
+      runner.classList.add(type, 'bob');
+      mouth.classList.remove('sad', 'whistle');
+      whistleNote.classList.remove('show');
+
+      if (type === 'scared') {
+        mouth.classList.add('sad');
+      } else if (whistle) {
+        mouth.classList.add('whistle');
+        whistleNote.classList.add('show');
+        setTimeout(() => whistleNote.classList.remove('show'), 850);
+      }
+
+      setTimeout(() => runner.classList.remove('bob'), 450);
+    }
+
+    function showEmoji(symbol) {
+      emojiBurst.textContent = symbol;
+      emojiBurst.classList.add('show');
+      setTimeout(() => emojiBurst.classList.remove('show'), 650);
+    }
+
+    function nextQuestion() {
+      currentIndex++;
+      if (currentIndex >= questions.length) {
+        finishGame();
+      } else {
+        renderQuestion();
+      }
+    }
+
+    function finishGame() {
+      sentenceEl.textContent = 'Fim da partida.';
+      questionEl.textContent = 'Vê o resultado final e joga novamente para melhorar ainda mais.';
+      optionsEl.innerHTML = '';
+      nextBtn.classList.add('hidden');
+      restartBtn.classList.remove('hidden');
+      resultBox.classList.remove('hidden');
+
+      let msg = `Acertaste ${score} de ${questions.length} perguntas e tiveste ${errors} erros. `;
+
+      if (danger <= 1 && score >= Math.ceil(questions.length * 0.75)) {
+        msg += 'Excelente. Mantiveste o crocodilo bem longe quase todo o tempo. Estás muito bem preparado.';
+        sceneMessage.textContent = 'Vitória. O menino terminou tranquilo e a assobiar.';
+        setMood('happy', true);
+        showEmoji('🏆');
+      } else if (danger <= 2 && score >= Math.ceil(questions.length * 0.55)) {
+        msg += 'Bom trabalho. O crocodilo não conseguiu chegar perto. Mais uma partida e ainda melhora.';
+        sceneMessage.textContent = 'Boa corrida. O menino ficou em segurança.';
+        setMood('happy', true);
+        showEmoji('👏');
+      } else if (danger <= 3) {
+        msg += 'Foi renhido. O crocodilo aproximou-se em alguns momentos, mas no geral correu bem. Vale a pena repetir.';
+        sceneMessage.textContent = 'Escapaste por pouco. Mais treino ajuda muito.';
+        setMood('scared', false);
+        showEmoji('😅');
+      } else {
+        msg += 'O crocodilo terminou demasiado perto. Não faz mal, repetir o jogo vai ajudar a consolidar a matéria.';
+        sceneMessage.textContent = 'O crocodilo ficou muito perto. Nova tentativa.';
+        setMood('scared', false);
+        showEmoji('🐊');
+      }
+
+      renderScene();
+      resultText.textContent = msg;
+      feedbackEl.textContent = 'Partida terminada.';
+      feedbackEl.className = 'feedback';
+    }
+
+    startBtn.addEventListener('click', startGame);
+    nextBtn.addEventListener('click', nextQuestion);
+    restartBtn.addEventListener('click', startGame);
+
+    renderScene();
+    setMood('happy', false);
+  </script>
+</body>
+</html>
